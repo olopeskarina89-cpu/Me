@@ -1,0 +1,22 @@
+databases:
+  - name: controlastock-db
+    plan: free
+    region: oregon
+    databaseName: controlastock_db
+    user: controlastock_db_user
+services:
+  - type: web
+    name: controlastock-v2
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: controlastock-db
+          property: connectionString
+      - key: NODE_ENV
+        value: production
