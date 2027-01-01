@@ -8,6 +8,7 @@ services:
   - type: web
     name: controlastock-v2
     runtime: node
+    rootDir: controlastock-v2
     plan: free
     region: oregon
     buildCommand: npm install
